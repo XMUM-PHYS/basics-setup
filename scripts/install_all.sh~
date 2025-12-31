@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -e
+
+echo "🚀 Data Science Course – Full Setup"
+
+bash scripts/setup_git.sh
+bash scripts/setup_mamba.sh
+bash scripts/create_env.sh
+bash scripts/setup_jupyter.sh
+bash scripts/setup_data_dirs.sh
+
+echo "🧪 Verifying installation..."
+python scripts/verify_install.py
+
+echo "✅ Setup complete!"
+echo "👉 Run: jupyter lab"

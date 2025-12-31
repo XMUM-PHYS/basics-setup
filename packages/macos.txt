@@ -1,0 +1,10 @@
+git
+curl
+wget
+cmake
+pkg-config
+tree
+htop
+libomp
+llvm
+openblas

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -e
+
+echo "🧰 Installing system-wide development tools..."
+
+OS="$(uname)"
+
+# -------------------------
+# macOS (Homebrew)
+# -------------------------
+if [[ "$OS" == "Darwin" ]]; then
+  echo "🍎 Detected macOS"
+
+  # Xcode Command Line Tools
+  if ! xcode-select -p &>/dev/null; then
+    echo "Installing Xcode Command Line Tools..."
+    xcode-select --install || true
+  fi
+
+  # Homebrew
+  if ! command -v brew &>/dev/null; then
+    echo "Installing Homebrew..."
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  fi
+
+  echo "Updating Homebrew..."
+  brew update
+
+  echo "Installing essential tools..."
+  brew install \
+    git \
+    curl \
+    wget \
+    cmake \
+    pkg-config \
+    tree \
+    htop \
+    libomp \
+    llvm \
+    openblas
+
+  echo "✅ macOS system tools installed"
+fi
+
+# -------------------------
+# Linux (Debian / Ubuntu)
+# -------------------------
+if [[ "$OS" == "Linux" ]]; then
+  echo "🐧 Detected Linux"
+
+  if ! command -v apt &>/dev/null; then
+    echo "❌ This script supports Debian/Ubuntu only"
+    exit 1
+  fi
+
+  sudo apt update
+
+  echo "Installing essential tools..."
+  sudo apt install -y \
+    build-essential \
+    git \
+    curl \
+    wget \
+    cmake \
+    pkg-config \
+    tree \
+    htop \
+    unzip \
+    ca-certificates \
+    software-properties-common
+
+  echo "Installing scientific libraries..."
+  sudo apt install -y \
+    libopenblas-dev \
+    liblapack-dev \
+    libomp-dev \
+    libssl-dev \
+    libffi-dev \
+    zlib1g-dev
+
+  echo "✅ Linux system tools installed"
+fi
+
+echo "🎉 System setup complete"
